@@ -1,3 +1,4 @@
-node_modules
-dist
-testing-details.txt
+build/
+Local.xcconfig
+xcuserdata/
+.DS_Store

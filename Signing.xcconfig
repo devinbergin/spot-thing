@@ -1,0 +1,14 @@
+// By default the app is signed to run only on the Mac that built it, so anyone
+// can build it without an Apple Developer account.
+//
+// To sign with your own account, create Local.xcconfig next to this file:
+//
+//   CODE_SIGN_IDENTITY = Apple Development
+//   DEVELOPMENT_TEAM = <your team ID>
+//
+// Git ignores that file. macOS then remembers Spotify's permission between builds.
+
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+
+#include? "Local.xcconfig"

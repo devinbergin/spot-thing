@@ -1,213 +1,93 @@
-<div id="top"></div>
-
-<!-- PROJECT LOGO -->
-<br />
 <div align="center">
-  <a href="https://github.com/devinbergin/spot-thing">
-    <img src="images/logo.png" alt="Logo" width="200">
-  </a>
+  <img src="images/logo.png" alt="" width="120">
 
-<h3 align="center">spot-thing</h3>
+  # spot-thing
 
-  <p align="center">
-    A small player for spotify.
-    <br />
-    <a href="https://github.com/devinbergin/spot-thing/blob/main/images/spot-thing.gif?raw=true" target="_blank">View Demo</a>
-    ·
-    <a href="https://github.com/devinbergin/spot-thing/issues">Report Bug</a>
-    ·
-    <a href="https://github.com/devinbergin/spot-thing/issues">Request Feature</a>
-  </p>
+  A small Spotify player for your Mac.
+
+  [Download](https://github.com/devinbergin/spot-thing/releases/latest) · [Report a bug](https://github.com/devinbergin/spot-thing/issues/new) · [Buy me a coffee](https://www.buymeacoffee.com/devinbergin)
+
+  <img src="images/player.png" alt="spot-thing showing a song's artwork, title and artist above the playback buttons" width="560">
 </div>
 
+## About
 
+I built spot-thing to be the Spotify mini player I always wanted on my desktop. I tried several and none really hit the mark. Then I saw the release of Car Thing, and it looked like the perfect design for a mini player.
 
-<!-- TABLE OF CONTENTS -->
-<details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-      <ul>
-        <li><a href="#built-with">Built With</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#getting-started">Getting Started</a>
-      <ul>
-        <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#installation">Installation</a></li>
-      </ul>
-    </li>
-    <li><a href="#usage">Usage</a></li>
-    <li><a href="#roadmap">Roadmap</a></li>
-    <li><a href="#contributing">Contributing</a></li>
-    <li><a href="#license">License</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#acknowledgments">Acknowledgments</a></li>
-  </ol>
-</details>
+It stays on top of your other windows, takes its colour from the album art, and controls whatever Spotify is playing.
 
+Version 2.0 is a native Mac app, rebuilt in Swift. The earlier versions were an Electron app for Windows.
 
+> [!WARNING]
+> **Version 1.3 for Windows is no longer supported.** You can still download [v1.3.0](https://github.com/devinbergin/spot-thing/releases/tag/v1.3.0), but it won't get bug fixes or security updates, and it may stop working when Spotify changes something. Version 2.0 only runs on Macs.
 
-<!-- ABOUT THE PROJECT -->
-## About The Project
+## Getting started
 
-<p align="center">
-  <img src="images/spot-thing.gif">
-</p>
+You need macOS 14 or later, on Apple silicon or Intel, and the [Spotify app](https://www.spotify.com/download/mac/).
 
-I built spot-thing to be the spotify mini player experience on desktop that I always wanted. I tried several that are available and none really hit the mark for me. I saw the release of Car Thing and it looked like the perfect UI for a mini player. Debated grabbing one and popping it on my desk but instead, I decided to dive into my first Electron/Node JS application and build it myself. Which only took over a year because of my hobby fixations. **IMPORTANT: Full functionality within spot-thing requires a spotify premium account**
-<br>
-<br>
-Want to support me and spot-thing? [Buy Me A Coffee](https://www.buymeacoffee.com/devinbergin)
+1. Open spot-thing and choose **Get started**.
+2. When your Mac asks if spot-thing can control Spotify, choose **Allow**.
+3. Play something in Spotify.
 
-<p align="right">(<a href="#top">back to top</a>)</p>
+<p align="center"><img src="images/welcome.png" alt="The welcome screen, with a Get started button" width="460"></p>
 
-### Built With
+That's it: there's no login. If you chose **Don't Allow**, you can change it in System Settings > Privacy & Security > Automation.
 
-* [Electron](https://www.electronjs.org/)
-* [Node.js](https://nodejs.org/)
-* [Spotify Web API](https://developer.spotify.com/documentation/web-api/)
-* [Bootstrap](https://getbootstrap.com)
-* [JQuery](https://jquery.com)
-* [Font Awesome](https://fontawesome.com/)
+### Connecting a Spotify account (optional)
 
-<p align="right">(<a href="#top">back to top</a>)</p>
+This adds the heart button, "repeat one" and control of playback on your other devices. It needs Spotify Premium and a Spotify developer app of your own:
 
-<!-- -->
-## For Users
-**spot-thing is free to use! You can download the latest version [here](https://github.com/devinbergin/spot-thing/releases/latest).**
+1. In the [Spotify dashboard](https://developer.spotify.com/dashboard), create an app and tick **Web API**.
+2. Add this redirect URI: `http://127.0.0.1:8888/callback`
+3. In spot-thing, open the menu at the top left and choose **Connect a Spotify account**.
+4. Paste in your app's Client ID. The Client Secret isn't needed.
 
-After downloading the .exe file, place it somewhere you can access in the future, this is how you'll open spot-thing (or you can make a shortcut). Then follow the steps below. Note - If you used a previous version of spot-thing (pre v1.1) you will need to reenter your clientID and clientSecret upon downloading v1.1 or higher.
+Your login is kept in the Mac's Keychain.
 
-### Getting Setup
+## Development
 
-To use spot-thing, you need to setup your spotify developer account with a custom app. This will allow spot-thing to read information from your Spotify account such as now playing tracks.
+Open `spot-thing.xcodeproj` in Xcode and press Run (⌘R) or Test (⌘U). There are no packages to install.
 
-1. Visit the Spotify Developer Dashboard below and login - [Spotfy Developer Dashboard](https://developer.spotify.com/dashboard/)
+By default, builds are signed for your own Mac only. macOS may then ask for Spotify permission again after each build. To avoid that, sign with your own Apple account: see `Signing.xcconfig`.
 
-2. After logging in click the Create app button in the top right corner
+`Core` has no interface code, so the tests can use it without opening the app.
 
-<p align="center">
-  <img height="400" src="setup/user-setup-1.png">
-</p>
+| File | Job |
+|---|---|
+| `Core/Player.swift` | What the window shows, what its buttons do and when to check Spotify |
+| `Core/Playback.swift` | What's playing, and what any source of playback must offer |
+| `Core/SpotifyApp.swift` | The Spotify app on this Mac |
+| `Core/SpotifyAccount.swift` | Spotify Web API calls |
+| `Core/Session.swift` | Login and access tokens |
+| `Core/LoginListener.swift` | Catches Spotify's login redirect |
+| `Core/TokenStore.swift` | Stores the login in the Keychain |
+| `Core/ArtworkColour.swift` | Picks the colour from the album art |
+| `App/SpotThingApp.swift` | Starts the app |
+| `App/ContentView.swift` | Title bar, menu and messages |
+| `App/PlayerView.swift` | The player |
+| `App/MessageScreen.swift` | Welcome, login and "nothing playing" screens |
+| `App/WindowSetup.swift` | Keeps the window on top and draggable |
 
-3. In the window that opens, fill in the App Name (spot-thing) and App Description (something you choose). You can place the github URL in the website box if you'd like, but it isn't required. Lastly in the Redirect URI box copy the following URL. Click Save once you're finished.
+### Release
+
+You need a paid Apple Developer account. Set up once:
+
+1. Create `Local.xcconfig` with your team ID, as `Signing.xcconfig` explains.
+2. In Xcode > Settings > Accounts > Manage Certificates, add a **Developer ID Application** certificate.
+3. Save a login for Apple's notarization service. It asks for your Apple ID and an [app-specific password](https://support.apple.com/102654):
+
+   ```sh
+   xcrun notarytool store-credentials spot-thing --team-id <your team ID>
+   ```
+
+Then, for each release, raise `MARKETING_VERSION` in Xcode and run:
 
 ```sh
-http://localhost:8888/callback
+./scripts/release.sh
 ```
 
-<p align="center">
-  <img height="400" src="setup/user-setup-2.png">
-</p>
+It tests, builds, signs and notarizes the app, and leaves a zip in `build/release` to attach to a GitHub release.
 
-4. The next page is the dashboard for your new app! Click the Settings button in the upper right.
+## Credits
 
-<p align="center">
-  <img height="400" src="setup/user-setup-3.png">
-</p>
-
-5. Here you will find your clientID and clientSecret values. Click view client secret to see both values. You will need to copy and paste these into spot-thing in the next step.
-
-<p align="center">
-  <img height="300" src="setup/user-setup-4.png">
-</p>
-
-7. Now open spot-thing! 
-
-8. You'll be prompted to enter your Client ID and Client Secret, then click Next. 
-
-<p align="center">
-  <img height="250" src="setup/user-setup-5.png">
-</p>
-
-9. When you click next, spot-thing will attempt to automatically open an authorization URL for you in another window. This page is where you accept the permissions that spot-thing needs to read and control your playback details.
-
-<p align="center">
-  <img height="500" src="setup/user-setup-6.png">
-</p>
-
-10. After you click AGREE, spot-thing will receive authorization details from spotify and begin attempting to connect.
-
-<p align="center">
-  <img height="250" src="setup/user-setup-7.png">
-</p>
-
-11. You're done! If you have music currently playing on your spotify account you'll see spot-thing snap into action. If you don't have anything playing, you'll see a message from spot-thing to begin playing music on your main spotify app. spot-thing automatically stays connected to your account so you can close/open it as you need and you won't have to enter those details again. If for some reason it prompts you for the ID and Secret, just follow steps 8-11 again. 
-
-<!-- GETTING STARTED -->
-## For Developers
-
-To get a local copy up and running follow these steps.
-
-### Prerequisites
-
-* NodeJS - Visit https://nodejs.org/en/download/ to get it installed
-* Git - Visit https://git-scm.com/downloads to get it installed
-* Spotify Premium Account
-
-### Setup
-
-To utilize the app you will need to create a Spotify App inside your Spotify Developer Dashboard. Follow the steps above for users.
-
-
-### Installation
-
-1. Clone the repo
-   ```sh
-   git clone https://github.com/devinbergin/spot-thing.git
-   ```
-2. Move into the new directory
-   ```sh
-   cd spot-thing
-   ```
-3. Install NPM packages
-   ```sh
-   npm install
-   ```
-4. Start the App!
-   ```sh
-   npm start
-   ```
-5. Enter your spotify app details in the forms. Once complete, begin playing your media from your main spotify controller.
-
-
-<p align="right">(<a href="#top">back to top</a>)</p>
-
-
-<!-- USAGE EXAMPLES -->
-## Usage
-
-Coming soon.
-
-### Working with scss
-
-This project utilizes node-sass and scss files for compiled css. You will find several scss files containing the css code. 
-- spot-thing.scss
-- variables.scss
-- fonts.scss
-- style.scss
-
-From a bash terminal, cd into he spot-thing folder and run this command
-```sh
-npm run scss
-```
-
-This will recompile the CSS file for you on each save while developing locally. 
-
-You can also run a command to build the css if you prefer to use a minified version
-```sh
-npm run build-css
-```
-
-<p align="right">(<a href="#top">back to top</a>)</p>
-
-### Building the app
-```sh
-npm run dist
-```
-
-### spotify-web-api-node
-It doesn't appear that this natively supports getting podcast episode information in `getMyCurrentPlayingTrack` so I updated it to include the querystring `?additional_types=episode` in the request URL on line 1011 of `spotify-web-api.js` and now podcasts work. 
+Made by Devin Bergin. The code is public domain under [CC0 1.0](LICENSE.md). The [Montserrat](https://github.com/JulietaUla/Montserrat) font is under the SIL Open Font License. spot-thing isn't made or endorsed by Spotify.

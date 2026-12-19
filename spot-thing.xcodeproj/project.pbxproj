@@ -13,6 +13,7 @@
 		A00000000000000000000004 /* App */ = {isa = PBXFileSystemSynchronizedRootGroup; path = App; sourceTree = "<group>"; };
 		A00000000000000000000005 /* Core */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Core; sourceTree = "<group>"; };
 		A00000000000000000000006 /* Tests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Tests; sourceTree = "<group>"; };
+		A00000000000000000000007 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 
 /* Groups */
 		B00000000000000000000001 = {
@@ -22,6 +23,7 @@
 				A00000000000000000000005 /* Core */,
 				A00000000000000000000006 /* Tests */,
 				A00000000000000000000003 /* Info.plist */,
+				A00000000000000000000007 /* Signing.xcconfig */,
 				B00000000000000000000002 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -108,6 +110,7 @@
 /* Settings */
 		E00000000000000000000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A00000000000000000000007 /* Signing.xcconfig */;
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
@@ -123,6 +126,7 @@
 		};
 		E00000000000000000000002 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A00000000000000000000007 /* Signing.xcconfig */;
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
 				DEAD_CODE_STRIPPING = YES;
@@ -138,8 +142,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = "App/spot-thing.entitlements";
-				CODE_SIGN_IDENTITY = "-";
-				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -148,7 +150,7 @@
 				INFOPLIST_KEY_NSAppleEventsUsageDescription = "spot-thing shows what's playing in Spotify and lets you control it.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2022 Devin Bergin";
 				MARKETING_VERSION = 2.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.devinbergin.spot-thing.swift";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.devinbergin.spot-thing";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -157,8 +159,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = "App/spot-thing.entitlements";
-				CODE_SIGN_IDENTITY = "-";
-				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -167,7 +167,7 @@
 				INFOPLIST_KEY_NSAppleEventsUsageDescription = "spot-thing shows what's playing in Spotify and lets you control it.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2022 Devin Bergin";
 				MARKETING_VERSION = 2.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.devinbergin.spot-thing.swift";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.devinbergin.spot-thing";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -175,8 +175,6 @@
 		E00000000000000000000005 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "-";
-				CODE_SIGN_STYLE = Manual;
 				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.devinbergin.spot-thing.tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -186,8 +184,6 @@
 		E00000000000000000000006 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "-";
-				CODE_SIGN_STYLE = Manual;
 				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.devinbergin.spot-thing.tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";

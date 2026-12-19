@@ -94,4 +94,21 @@ import Testing
         let colour = try #require(averageColour(of: context.makeImage()!))
         #expect(colour.red > 0.99 && colour.green < 0.01 && abs(colour.blue - 0.2) < 0.01)
     }
+
+    @Test func keepsWhiteTextReadableOnPaleCovers() {
+        let pale = [RGB(red: 1, green: 1, blue: 1), RGB(red: 0.9, green: 0.89, blue: 0.895), RGB(red: 1, green: 0.9, blue: 0.1)]
+        for colour in pale {
+            #expect(1.05 / (colour.luminance + 0.05) < 4.5)
+            #expect(1.05 / (colour.behindWhiteText.luminance + 0.05) > 4.49)
+        }
+        // Still yellow.
+        let yellow = pale[2].behindWhiteText
+        #expect(yellow.red > yellow.green && yellow.green > yellow.blue * 3)
+    }
+
+    @Test func leavesDarkCoversAlone() {
+        for colour in [RGB.standard, RGB(red: 0, green: 0, blue: 0), RGB(red: 0.58, green: 0.36, blue: 0.17)] {
+            #expect(colour.behindWhiteText == colour)
+        }
+    }
 }

@@ -11,6 +11,31 @@ struct RGB: Equatable, Sendable {
     func darkened(to amount: Double) -> RGB {
         RGB(red: red * amount, green: green * amount, blue: blue * amount)
     }
+
+    /// Brightness as the eye sees it, from 0 to 1.
+    /// https://www.w3.org/TR/WCAG22/#dfn-relative-luminance
+    var luminance: Double {
+        0.2126 * Self.linear(red) + 0.7152 * Self.linear(green) + 0.0722 * Self.linear(blue)
+    }
+
+    /// The same hue, darkened if white text would be hard to read on it.
+    /// Most covers are dark enough already and come back unchanged.
+    var behindWhiteText: RGB {
+        let contrast = 4.5 // the WCAG minimum for normal text
+        let brightest = 1.05 / contrast - 0.05
+        guard luminance > brightest else { return self }
+        let amount = brightest / luminance
+        func darken(_ value: Double) -> Double { Self.encoded(Self.linear(value) * amount) }
+        return RGB(red: darken(red), green: darken(green), blue: darken(blue))
+    }
+
+    private static func linear(_ value: Double) -> Double {
+        value <= 0.04045 ? value / 12.92 : pow((value + 0.055) / 1.055, 2.4)
+    }
+
+    private static func encoded(_ value: Double) -> Double {
+        value <= 0.0031308 ? value * 12.92 : 1.055 * pow(value, 1 / 2.4) - 0.055
+    }
 }
 
 /// Average colour of an image, weighted so bright areas aren't lost.
@@ -37,6 +62,7 @@ func averageColour(of image: CGImage) -> RGB? {
 
 struct Artwork: Sendable {
     var image: CGImage
+    /// The player's background, always dark enough for white text.
     var colour: RGB
 
     init?(_ data: Data) {
@@ -45,6 +71,6 @@ struct Artwork: Sendable {
               let colour = averageColour(of: image)
         else { return nil }
         self.image = image
-        self.colour = colour
+        self.colour = colour.behindWhiteText
     }
 }
